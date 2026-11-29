@@ -56,7 +56,6 @@ namespace MVC2.Migrations
                         .HasColumnType("varchar(11)");
 
                     b.Property<string>("Photo")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("UpdatedAt")

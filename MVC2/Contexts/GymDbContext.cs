@@ -7,11 +7,11 @@ namespace MVC2.Contexts
 {
     public class GymDbContext : DbContext
     {
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        public GymDbContext(DbContextOptions<GymDbContext> options) : base(options)
         {
-            optionsBuilder.UseSqlServer("server= . ; Database = GymSystem; Trusted_Connection = true; TrustServerCertificate = true ");
+            
         }
-       
+
 
         public DbSet<Member> Members { get; set; }
         public DbSet<Plan> Plans { get; set; }

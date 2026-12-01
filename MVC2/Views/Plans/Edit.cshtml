@@ -1,5 +1,4 @@
-﻿@using MVC2.Entities
-@model Plan
+﻿@model EditPlanViewModel
 @{
     ViewData["Title"] = "Edit Plan";
 }
@@ -16,8 +15,8 @@
     <div class="form-section">
         <div class="form-grid">
             <div class="field full">
-                <label asp-for="Name"></label>
-                <input asp-for="Name" class="input-r" readonly />
+                <label asp-for="PlanName"></label>
+                <input asp-for="PlanName" class="input-r" readonly />
                 <div class="field-hint">Plan names can't be changed.</div>
             </div>
             <div class="field">

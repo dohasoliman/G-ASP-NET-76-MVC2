@@ -2,6 +2,8 @@ using Microsoft.EntityFrameworkCore;
 using MVC2.Contexts;
 using MVC2.Repositories.Classes;
 using MVC2.Repositories.Interfaces;
+using MVC2.Services.Classes;
+using MVC2.Services.Interfaces;
 
 namespace MVC2
 {
@@ -13,8 +15,15 @@ namespace MVC2
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+
             builder.Services.AddScoped<IPlanRepository,PlanRepository>();
             builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
+            builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+
+            builder.Services.AddScoped<IPlanService, PlanService>();
+            builder.Services.AddScoped<IMemberService, MemberService>();
+
+
             builder.Services.AddDbContext<GymDbContext>(options =>
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));

@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace MVC2.ViewModels
+namespace MVC2.ViewModels.PlanViews
 {
     public class EditPlanViewModel
     {

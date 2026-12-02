@@ -1,4 +1,4 @@
-﻿namespace MVC2.ViewModels
+﻿namespace MVC2.ViewModels.PlanViews
 {
     public class PlanViewModel
     {

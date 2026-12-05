@@ -17,7 +17,7 @@ namespace MVC2.Services.Classes
         }
         public async Task<IEnumerable<PlanViewModel>> GetAllPlansAsync(CancellationToken ct = default)
         {
-            var plans = await _planRepository.GetPlansAsync();
+            var plans = await _planRepository.GetAllAsync();
             var planViewModels = plans.Select(P => new PlanViewModel()
             {
                 Id = P.Id,
@@ -32,7 +32,7 @@ namespace MVC2.Services.Classes
 
         public async Task<EditPlanViewModel?> GetPlanByToUpdateAsync(int id, CancellationToken ct = default)
         {
-            var plan = await _planRepository.GetPlanByIdAsync(id, ct);
+            var plan = await _planRepository.GetByIdAsync(id, ct);
             if (plan is null || !plan.IsActive) return null;
 
             var flag = await _membershipRepository.AnyAsync(M => M.PlansId == id && M.EndDate > DateTime.Now, ct);
@@ -50,7 +50,7 @@ namespace MVC2.Services.Classes
 
         public async Task<bool> ToggleActivationAsync(int id, CancellationToken ct = default)
         {
-            var planDb = await _planRepository.GetPlanByIdAsync(id, ct);
+            var planDb = await _planRepository.GetByIdAsync(id, ct);
             if (planDb is null) return false;
 
             var flag = await _membershipRepository.AnyAsync(M => M.PlansId == id && M.EndDate > DateTime.Now, ct);
@@ -65,7 +65,7 @@ namespace MVC2.Services.Classes
 
         public async Task<bool> UpdatPlanAsync(int id, EditPlanViewModel viewModel, CancellationToken ct = default)
         {
-            var planDb = await _planRepository.GetPlanByIdAsync(id, ct);
+            var planDb = await _planRepository.GetByIdAsync(id, ct);
             if (planDb is null || !planDb.IsActive) return false;
 
             var flag = await _membershipRepository.AnyAsync(M => M.PlansId == id && M.EndDate > DateTime.Now, ct);

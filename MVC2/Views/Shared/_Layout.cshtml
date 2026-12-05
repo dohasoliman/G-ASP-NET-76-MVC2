@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- BACKEND: Everything outside <main class="content"> is the same on every page  -->
-    <!-- BACKEND: Page title · Route Gym -->
     <title> @ViewData["Title"] · Route Gym</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -33,16 +32,14 @@
                 </div>
                 <div class="nav-group">
                     <div class="nav-label">People</div>
-                    <!-- BACKEND: Member / Index  -->
                     <a class="nav-link-r" asp-controller="member" asp-action="Index"><i class="bi bi-people"></i> Members</a>
                     <!-- BACKEND: Trainer / Index  -->
-                    <a class="nav-link-r" href="#"><i class="bi bi-person-badge"></i> Trainers</a>
+                    <a class="nav-link-r" asp-controller="trainer" asp-action="Index"><i class="bi bi-person-badge"></i> Trainers</a>
                 </div>
                 <div class="nav-group">
                     <div class="nav-label">Gym</div>
                     <a class="nav-link-r" asp-controller="plans" asp-action="Index"><i class="bi bi-tags"></i> Plans</a>
-                    <!-- BACKEND: Membership / Index  -->
-                    <a class="nav-link-r" href="#"><i class="bi bi-card-checklist"></i> Memberships</a>
+                    <a class="nav-link-r"asp-controller="membership" asp-action="Index"><i class="bi bi-card-checklist"></i> Memberships</a>
                     <!-- BACKEND: Session / Index -->
                     <a class="nav-link-r" href="#"><i class="bi bi-calendar-week"></i> Sessions</a>
                 </div>
@@ -61,7 +58,6 @@
                 <div class="crumbs">
                     <a asp-controller="home" asp-action="Index"><i class="bi bi-house-door"></i></a>
                     <span class="sep">/</span>
-                    <!-- BACKEND: Current page name -->
                     <span class="here">@ViewData["Title"]</span>
                 </div>
                 <div class="topbar-right">

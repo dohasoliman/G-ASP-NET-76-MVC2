@@ -1,5 +1,8 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration.EnvironmentVariables;
 using MVC2.Contexts;
+using MVC2.DataSeeding;
+using MVC2.Profiles;
 using MVC2.Repositories.Classes;
 using MVC2.Repositories.Interfaces;
 using MVC2.Services.Classes;
@@ -9,7 +12,7 @@ namespace MVC2
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -19,10 +22,19 @@ namespace MVC2
             builder.Services.AddScoped<IPlanRepository,PlanRepository>();
             builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
             builder.Services.AddScoped<IMemberRepository, MemberRepository>();
-
+            builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
+            
             builder.Services.AddScoped<IPlanService, PlanService>();
             builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddScoped<IMembershipService, MembershipService>();
+            builder.Services.AddScoped<ITrainerService, TrainerService>();
 
+            builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+
+            builder.Services.AddAutoMapper(options =>
+            {
+                options.AddProfile(new MappingProfile());
+            });
 
             builder.Services.AddDbContext<GymDbContext>(options =>
             {
@@ -30,6 +42,8 @@ namespace MVC2
             });
 
             var app = builder.Build();
+
+            await app.MigrationAndSeedData();
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
